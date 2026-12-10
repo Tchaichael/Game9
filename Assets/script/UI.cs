@@ -1,12 +1,11 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 
 public class UI : MonoBehaviour
 {
-    public Image BAR;
+    [SerializeField] private TMP_Text timerText;
     public float timer;
     public float MaxTime;
     public float score;
@@ -21,8 +20,8 @@ public class UI : MonoBehaviour
     void Update()
     {
         scoretext.text = score.ToString();
-        timer = timer - Time.deltaTime;
-        BAR.fillAmount = timer / MaxTime;
+        timer = Mathf.Max(0f, timer - Time.deltaTime);
+        timerText.SetText("{0}s", Mathf.CeilToInt(timer));
         if (timer <=0)
         {
             GameData.FinalScore = score;
